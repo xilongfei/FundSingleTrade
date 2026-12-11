@@ -1,8 +1,12 @@
 using FundSingleTrade.Shell.Data;
 using FundSingleTrade.Shell.Services;
 using FundSingleTrade.Shell.ViewModels;
+using MaterialDesignThemes.Wpf;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace FundSingleTrade.Shell;
@@ -18,8 +22,15 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        _viewModel = new MainViewModel(new ConfirmationDialogService());
+        _viewModel = new MainViewModel(
+            new ConfirmationDialogService(),
+            new SellDialogService(),
+            new RenameCategoryDialogService(),
+            new MoveFundDialogService());
         DataContext = _viewModel;
+        // 显式绑定分组视图的数据源，确保左侧基金按分组显示。
+        if (Resources["FundsViewSource"] is CollectionViewSource fundsView)
+            fundsView.Source = _viewModel.Funds;
         _viewModel.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName is nameof(MainViewModel.SelectedFund) or
@@ -33,6 +44,46 @@ public partial class MainWindow : Window
             new MouseEventHandler(QuotePlot_MouseMove), true);
         QuotePlot.MouseLeave += (_, _) => ChartHoverCard.Visibility = Visibility.Collapsed;
         Loaded += (_, _) => DrawChart();
+    }
+
+    /// <summary>右键打开基金/分组菜单前，把 ContextMenu 的数据上下文指向视图模型。</summary>
+    private void FundContextMenu_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        // ContextMenu 是独立可视化树，无法继承窗口 DataContext，直接由挂菜单的元素拿取其 ContextMenu 并显式绑定。
+        if (sender is FrameworkElement { ContextMenu: ContextMenu menu })
+            menu.DataContext = _viewModel;
+    }
+
+    /// <summary>拦截关闭请求：非真正退出时弹出三选项对话框。</summary>
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        var app = (App)Application.Current;
+        if (app.AllowClose)
+        {
+            base.OnClosing(e);
+            return;
+        }
+
+        e.Cancel = true;
+        _ = ShowCloseOptionsAsync();
+    }
+
+    /// <summary>弹出退出/托盘/取消三选项，按选择执行相应动作。</summary>
+    private async Task ShowCloseOptionsAsync()
+    {
+        var app = (App)Application.Current;
+        var result = await DialogHost.Show(
+            new ExitDialogModel("退出基金管家", "请选择退出方式：退出程序或最小化到系统托盘。"),
+            "RootDialog");
+        switch (result as string)
+        {
+            case "exit":
+                app.ExitApplication();
+                break;
+            case "tray":
+                Hide();
+                break;
+        }
     }
 
     /// <summary>按所选日期筛选每日净值并绘制区间累计涨跌幅。</summary>

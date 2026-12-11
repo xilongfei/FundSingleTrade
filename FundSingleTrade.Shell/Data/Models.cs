@@ -32,6 +32,14 @@ public sealed class Trade
     public decimal? UnitPrice { get; set; }
     public decimal? Shares { get; set; }
     public string Note { get; set; } = string.Empty;
+    /// <summary>是否已卖出（卖出后进入归档列表）。</summary>
+    public bool IsSold { get; set; }
+    /// <summary>卖出日期。</summary>
+    public DateTime? SellDate { get; set; }
+    /// <summary>卖出总金额。</summary>
+    public decimal? SellAmount { get; set; }
+    /// <summary>卖出手续费（默认 0，仅记录，不计入单笔收益）。</summary>
+    public decimal SellFee { get; set; }
 }
 
 /// <summary>基金在某个交易日发布的单位净值。</summary>

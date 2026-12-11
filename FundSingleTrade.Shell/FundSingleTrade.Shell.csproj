@@ -6,6 +6,7 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <UseWPF>true</UseWPF>
+        <UseWindowsForms>true</UseWindowsForms>
         <ApplicationIcon>trade.ico</ApplicationIcon>
         <Company>优小鲸</Company>
         <AssemblyVersion>1.0.0.0</AssemblyVersion>
@@ -13,6 +14,12 @@
         <Product>基金单笔交易工具</Product>
         <AssemblyName>基金管理</AssemblyName>
     </PropertyGroup>
+
+    <ItemGroup>
+        <!--  移除 WinForms/System.Drawing 隐式 using，避免与 WPF 类型重名冲突。  -->
+        <Using Remove="System.Drawing" />
+        <Using Remove="System.Windows.Forms" />
+    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />

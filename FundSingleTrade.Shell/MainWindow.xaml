@@ -54,6 +54,246 @@
                 </StackPanel>
             </Border>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type services:ExitDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="420">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="{Binding Title}" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,14,0,24"
+                        Text="{Binding Message}"
+                        TextWrapping="Wrap" />
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="cancel"
+                            Content="取消"
+                            Foreground="{DynamicResource PrimaryText}" />
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="tray"
+                            Content="最小化到托盘"
+                            Foreground="{DynamicResource PrimaryText}" />
+                        <Button
+                            Background="{DynamicResource AccentBrush}"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="exit"
+                            Content="退出程序"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type services:SellDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="380">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="卖出基金" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,10,0,0"
+                        Text="按卖出份额结算，卖出金额按卖出日净值计算。"
+                        TextWrapping="Wrap" />
+                    <!--  DisplayDate/DisplayDateEnd 默认 TwoWay 绑定，源属性只读会抛异常，故显式指定 OneWay。  -->
+                    <DatePicker
+                        DisplayDate="{Binding MaxSellDate, Mode=OneWay}"
+                        DisplayDateEnd="{Binding MaxSellDate, Mode=OneWay}"
+                        HorizontalContentAlignment="Center"
+                        Margin="0,14,0,0"
+                        SelectedDate="{Binding SellDate, UpdateSourceTrigger=PropertyChanged}"
+                        SelectedDateFormat="Short"
+                        VerticalContentAlignment="Center"
+                        materialDesign:HintAssist.Hint="卖出日期" />
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource SecondaryText}"
+                            Text="买入份额" />
+                        <TextBlock
+                            FontSize="16"
+                            Margin="0,2,0,0"
+                            Text="{Binding BoughtSharesText}" />
+                    </StackPanel>
+                    <TextBox
+                        Margin="0,12,0,0"
+                        Text="{Binding SellShares, UpdateSourceTrigger=PropertyChanged}"
+                        materialDesign:HintAssist.Hint="卖出份额" />
+                    <TextBox
+                        Margin="0,12,0,0"
+                        Text="{Binding SellFee, UpdateSourceTrigger=PropertyChanged}"
+                        materialDesign:HintAssist.Hint="卖出手续费（默认0）" />
+                    <StackPanel
+                        HorizontalAlignment="Right"
+                        Margin="0,20,0,0"
+                        Orientation="Horizontal">
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{x:Null}"
+                            Content="取消"
+                            Foreground="{DynamicResource PrimaryText}" />
+                        <Button
+                            Background="{DynamicResource AccentBrush}"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{Binding}"
+                            Content="确定"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type services:InfoDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="420">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="{Binding Title}" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,14,0,24"
+                        Text="{Binding Message}"
+                        TextWrapping="Wrap" />
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button
+                            Background="{DynamicResource AccentBrush}"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="True"
+                            Content="确定"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type services:RenameCategoryDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="380">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="重命名分组" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,14,0,16"
+                        Text="输入新的分组名称，不能与现有分组重名。"
+                        TextWrapping="Wrap" />
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="分组名称" />
+                    <StackPanel
+                        HorizontalAlignment="Right"
+                        Margin="0,20,0,0"
+                        Orientation="Horizontal">
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{x:Null}"
+                            Content="取消"
+                            Foreground="{DynamicResource PrimaryText}" />
+                        <Button
+                            Background="{DynamicResource AccentBrush}"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{Binding}"
+                            Content="确定"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type services:MoveFundDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="380">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="移动基金" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,14,0,16"
+                        Text="选择目标分组，确认后基金将移入该分组。"
+                        TextWrapping="Wrap" />
+                    <ListBox
+                        Background="{DynamicResource InputBackground}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        ItemsSource="{Binding Options}"
+                        MaxHeight="180"
+                        SelectedItem="{Binding SelectedOption, Mode=TwoWay}" />
+                    <StackPanel
+                        HorizontalAlignment="Right"
+                        Margin="0,20,0,0"
+                        Orientation="Horizontal">
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{x:Null}"
+                            Content="取消"
+                            Foreground="{DynamicResource PrimaryText}" />
+                        <Button
+                            Background="{DynamicResource AccentBrush}"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="{Binding}"
+                            Content="确定"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <CollectionViewSource Source="{Binding Funds}" x:Key="FundsViewSource">
+            <CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="GroupName" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
@@ -64,12 +304,6 @@
             <Setter Property="Foreground" Value="White" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style
-            BasedOn="{StaticResource {x:Type Button}}"
-            TargetType="Button"
-            x:Key="DeleteButton">
-            <Setter Property="Background" Value="#DC2626" />
         </Style>
         <Style BasedOn="{StaticResource MaterialDesignOutlinedTextBox}" TargetType="TextBox">
             <Setter Property="Margin" Value="0,4,8,4" />
@@ -200,6 +434,18 @@
                             <TextBlock
                                 FontSize="12"
                                 Foreground="{DynamicResource SecondaryText}"
+                                Text="分组（可选）" />
+                            <ComboBox
+                                IsEditable="True"
+                                ItemsSource="{Binding CategoryNames}"
+                                Margin="0,4,8,0"
+                                Text="{Binding NewFundCategory, UpdateSourceTrigger=PropertyChanged}"
+                                Width="150" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource SecondaryText}"
                                 Text="基金代码" />
                             <TextBox
                                 Margin="0,4,8,0"
@@ -228,33 +474,204 @@
                     Padding="14">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <DockPanel>
-                                <Button
-                                    Command="{Binding DeleteSelectedFundCommand}"
-                                    Content="删除选中基金"
-                                    DockPanel.Dock="Right"
-                                    Margin="4,0,0,0"
-                                    Padding="8,5"
-                                    Style="{StaticResource DeleteButton}" />
-                                <TextBlock
-                                    FontSize="18"
-                                    FontWeight="SemiBold"
-                                    Text="我的基金"
-                                    VerticalAlignment="Center" />
-                            </DockPanel>
+                            <TextBlock
+                                FontSize="18"
+                                FontWeight="SemiBold"
+                                Text="我的基金"
+                                VerticalAlignment="Center" />
                             <TextBlock
                                 Foreground="{DynamicResource SecondaryText}"
                                 Margin="0,3,0,0"
                                 Text="点击基金查看详情、曲线和交易记录" />
                         </StackPanel>
+                        <!--  全部基金合计：三项统计紧凑排列在列表上方。  -->
+                        <Border
+                            Background="{DynamicResource CardHover}"
+                            CornerRadius="6"
+                            DockPanel.Dock="Top"
+                            Margin="0,0,0,8"
+                            Padding="10,8">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource SecondaryText}"
+                                        Text="总持有金额" />
+                                    <TextBlock
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Right"
+                                        Text="{Binding GlobalHoldingAmountText}" />
+                                </Grid>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource SecondaryText}"
+                                        Text="总持有盈亏" />
+                                    <TextBlock
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Foreground="{Binding GlobalHoldingProfitBrush}"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Right"
+                                        Text="{Binding GlobalHoldingProfitText}" />
+                                </Grid>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource SecondaryText}"
+                                        Text="已卖出收益" />
+                                    <TextBlock
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Foreground="{Binding GlobalSoldProfitBrush}"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Right"
+                                        Text="{Binding GlobalSoldProfitText}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
                         <ListBox
-                            ItemsSource="{Binding Funds}"
+                            ItemsSource="{Binding Source={StaticResource FundsViewSource}}"
                             ScrollViewer.VerticalScrollBarVisibility="Auto"
                             SelectedItem="{Binding SelectedFund}">
+                            <ListBox.GroupStyle>
+                                <GroupStyle>
+                                    <!--  用可折叠容器承载分组：标题即原有分组头，内容通过 ItemsPresenter 渲染组内基金。  -->
+                                    <GroupStyle.ContainerStyle>
+                                        <Style TargetType="{x:Type GroupItem}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                        <Expander IsExpanded="True" Style="{x:Null}">
+                                                            <!--  采用轻量模板：仅保留箭头和标题，避免主题默认留白撑乱左侧列表。  -->
+                                                            <Expander.Template>
+                                                                <ControlTemplate TargetType="{x:Type Expander}">
+                                                                    <Grid>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="Auto" />
+                                                                            <RowDefinition Height="Auto" />
+                                                                        </Grid.RowDefinitions>
+                                                                        <ToggleButton
+                                                                            Background="Transparent"
+                                                                            BorderThickness="0"
+                                                                            Focusable="False"
+                                                                            HorizontalContentAlignment="Stretch"
+                                                                            IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                            Padding="0"
+                                                                            Style="{x:Null}">
+                                                                            <ToggleButton.Template>
+                                                                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                                                    <Border Background="Transparent" Padding="0">
+                                                                                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                                                                                    </Border>
+                                                                                </ControlTemplate>
+                                                                            </ToggleButton.Template>
+                                                                            <DockPanel Background="Transparent">
+                                                                                <Path
+                                                                                    Data="M 1,3 L 5,7 L 9,3"
+                                                                                    DockPanel.Dock="Left"
+                                                                                    Height="10"
+                                                                                    Margin="2,0,6,0"
+                                                                                    RenderTransformOrigin="0.5,0.5"
+                                                                                    Stroke="{DynamicResource SecondaryText}"
+                                                                                    StrokeThickness="1.4"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Width="10"
+                                                                                    x:Name="GroupChevron">
+                                                                                    <Path.RenderTransform>
+                                                                                        <RotateTransform Angle="-90" />
+                                                                                    </Path.RenderTransform>
+                                                                                </Path>
+                                                                                <ContentPresenter Content="{TemplateBinding Header}" VerticalAlignment="Center" />
+                                                                            </DockPanel>
+                                                                        </ToggleButton>
+                                                                        <ContentPresenter
+                                                                            ContentSource="Content"
+                                                                            Grid.Row="1"
+                                                                            Visibility="Collapsed"
+                                                                            x:Name="ExpandSite" />
+                                                                    </Grid>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsExpanded" Value="True">
+                                                                            <Setter Property="Visibility" TargetName="ExpandSite" Value="Visible" />
+                                                                            <Setter Property="RenderTransform" TargetName="GroupChevron">
+                                                                                <Setter.Value>
+                                                                                    <RotateTransform Angle="0" />
+                                                                                </Setter.Value>
+                                                                            </Setter>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Expander.Template>
+                                                            <Expander.Header>
+                                                                <DockPanel
+                                                                    Background="Transparent"
+                                                                    ContextMenuOpening="FundContextMenu_ContextMenuOpening"
+                                                                    Margin="4,8,0,2">
+                                                                    <DockPanel.ContextMenu>
+                                                                        <ContextMenu>
+                                                                            <MenuItem
+                                                                                Command="{Binding EditCategoryCommand}"
+                                                                                CommandParameter="{Binding PlacementTarget.DataContext.Name, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                                Header="重命名" />
+                                                                            <MenuItem
+                                                                                Command="{Binding DeleteCategoryCommand}"
+                                                                                CommandParameter="{Binding PlacementTarget.DataContext.Name, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                                Foreground="#DC2626"
+                                                                                Header="删除分组" />
+                                                                        </ContextMenu>
+                                                                    </DockPanel.ContextMenu>
+                                                                    <TextBlock
+                                                                        FontSize="12"
+                                                                        FontWeight="SemiBold"
+                                                                        Foreground="{DynamicResource SecondaryText}"
+                                                                        Text="{Binding Name}"
+                                                                        VerticalAlignment="Center" />
+                                                                </DockPanel>
+                                                            </Expander.Header>
+                                                            <ItemsPresenter />
+                                                        </Expander>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </GroupStyle.ContainerStyle>
+                                </GroupStyle>
+                            </ListBox.GroupStyle>
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Height="88">
-                                        <StackPanel Margin="12" VerticalAlignment="Center">
+                                    <Grid
+                                        Background="Transparent"
+                                        ContextMenuOpening="FundContextMenu_ContextMenuOpening"
+                                        Height="88">
+                                        <Grid.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem
+                                                    Command="{Binding MoveFundCommand}"
+                                                    CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                    Header="移动到分组…" />
+                                                <MenuItem
+                                                    Command="{Binding DeleteFundCommand}"
+                                                    CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                    Foreground="#DC2626"
+                                                    Header="删除基金" />
+                                            </ContextMenu>
+                                        </Grid.ContextMenu>
+                                        <StackPanel Margin="12,12,8,12" VerticalAlignment="Center">
                                             <TextBlock
                                                 FontWeight="SemiBold"
                                                 Foreground="{DynamicResource SecondaryText}"
@@ -291,8 +708,8 @@
                 <Grid Grid.Column="2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" MinHeight="150" />
+                        <RowDefinition Height="*" MinHeight="180" />
                     </Grid.RowDefinitions>
                     <DockPanel Margin="0,0,0,14">
                         <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
@@ -332,6 +749,40 @@
                                 Foreground="{DynamicResource SecondaryText}"
                                 Margin="0,3,0,0"
                                 Text="{Binding ValuationDateText, StringFormat=净值更新至：{0}}" />
+                            <!--  单只基金汇总：横向三项，字号偏小以免撑乱标题区。  -->
+                            <WrapPanel Margin="0,5,0,0">
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource SecondaryText}"
+                                    Margin="0,0,4,0"
+                                    Text="持有金额" />
+                                <TextBlock
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Margin="0,0,14,0"
+                                    Text="{Binding SelectedHoldingAmountText}" />
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource SecondaryText}"
+                                    Margin="0,0,4,0"
+                                    Text="持有盈亏" />
+                                <TextBlock
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Foreground="{Binding SelectedHoldingProfitBrush}"
+                                    Margin="0,0,14,0"
+                                    Text="{Binding SelectedHoldingProfitText}" />
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource SecondaryText}"
+                                    Margin="0,0,4,0"
+                                    Text="已卖出收益" />
+                                <TextBlock
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Foreground="{Binding SelectedSoldProfitBrush}"
+                                    Text="{Binding SelectedSoldProfitText}" />
+                            </WrapPanel>
                         </StackPanel>
                     </DockPanel>
                     <Border
@@ -342,8 +793,13 @@
                         Grid.Row="1"
                         Margin="0,0,0,16"
                         Padding="18">
-                        <StackPanel>
-                            <DockPanel LastChildFill="False">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" LastChildFill="False">
                                 <TextBlock
                                     DockPanel.Dock="Left"
                                     FontSize="17"
@@ -366,11 +822,12 @@
                             </DockPanel>
                             <TextBlock
                                 Foreground="{DynamicResource SecondaryText}"
+                                Grid.Row="1"
                                 Margin="0,3,0,8"
                                 Text="红色为上涨、绿色为下跌；悬停数据点可查看当日涨幅与区间累计涨幅" />
                             <Grid
                                 ClipToBounds="True"
-                                Height="245"
+                                Grid.Row="2"
                                 x:Name="ChartContainer">
                                 <!--  ScottPlot 负责坐标轴、折线、逐日数据点和缩放布局。  -->
                                 <sp:WpfPlot x:Name="QuotePlot" />
@@ -389,7 +846,7 @@
                                     </Border>
                                 </Canvas>
                             </Grid>
-                        </StackPanel>
+                        </Grid>
                     </Border>
                     <Border
                         Background="{DynamicResource SurfaceBackground}"
@@ -400,7 +857,6 @@
                         Padding="18">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
@@ -428,6 +884,12 @@
                                             VerticalContentAlignment="Center"
                                             Width="120"
                                             materialDesign:HintAssist.Hint="交易日期" />
+                                        <TextBlock
+                                            FontSize="11"
+                                            Foreground="{Binding TradeDateHintBrush}"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,2,0,0"
+                                            Text="{Binding TradeDateHint}" />
                                     </StackPanel>
                                     <StackPanel Margin="10,0" VerticalAlignment="Bottom">
                                         <TextBox
@@ -445,146 +907,344 @@
                                         VerticalAlignment="Bottom" />
                                 </StackPanel>
                             </DockPanel>
-                            <Grid Grid.Row="2" Margin="0,10,0,0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <Grid Background="{DynamicResource CardHover}" Height="34">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="0"
-                                        Margin="6,0"
-                                        Text="买入日期"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="1"
-                                        Margin="6,0"
-                                        Text="投入金额"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="2"
-                                        Margin="6,0"
-                                        Text="买入净值"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="3"
-                                        Margin="6,0"
-                                        Text="估值日期"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="4"
-                                        Margin="6,0"
-                                        Text="持有涨幅"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="5"
-                                        Margin="6,0"
-                                        Text="持有盈亏"
-                                        VerticalAlignment="Center" />
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Grid.Column="6"
-                                        Margin="6,0"
-                                        Text="操作"
-                                        VerticalAlignment="Center" />
-                                </Grid>
-                                <ScrollViewer
-                                    Grid.Row="1"
-                                    HorizontalScrollBarVisibility="Disabled"
-                                    VerticalScrollBarVisibility="Auto">
-                                    <ItemsControl ItemsSource="{Binding SelectedTrades}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Grid MinHeight="42">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock
-                                                        Grid.Column="0"
-                                                        Margin="6,0"
-                                                        Text="{Binding TradeDate, StringFormat=yyyy-MM-dd}"
-                                                        VerticalAlignment="Center" />
-                                                    <TextBlock
-                                                        Grid.Column="1"
-                                                        Margin="6,0"
-                                                        Text="{Binding Amount, StringFormat=N2}"
-                                                        VerticalAlignment="Center" />
-                                                    <TextBlock
-                                                        Grid.Column="2"
-                                                        Margin="6,0"
-                                                        Text="{Binding UnitPrice, StringFormat=N4}"
-                                                        VerticalAlignment="Center" />
-                                                    <TextBlock
-                                                        Grid.Column="3"
-                                                        Margin="6,0"
-                                                        Text="{Binding ValuationText}"
-                                                        VerticalAlignment="Center" />
-                                                    <TextBlock
-                                                        Grid.Column="4"
-                                                        Margin="6,0"
-                                                        Text="{Binding ReturnText}"
-                                                        VerticalAlignment="Center" />
-                                                    <TextBlock
-                                                        Grid.Column="5"
-                                                        Margin="6,0"
-                                                        Text="{Binding ProfitText}"
-                                                        VerticalAlignment="Center" />
-                                                    <Button
-                                                        Background="#C62828"
-                                                        BorderBrush="#8E0000"
-                                                        BorderThickness="1"
-                                                        Command="{Binding DataContext.DeleteTradeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="删 除"
-                                                        FontSize="13"
-                                                        FontWeight="Bold"
-                                                        Foreground="White"
-                                                        Grid.Column="6"
-                                                        Height="32"
-                                                        Margin="4,4,8,4"
-                                                        MinWidth="82"
-                                                        Padding="8,2" />
-                                                    <Border
-                                                        BorderBrush="{DynamicResource BorderBrush}"
-                                                        BorderThickness="0,0,0,1"
-                                                        Grid.ColumnSpan="7"
-                                                        VerticalAlignment="Bottom" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-                            </Grid>
+                            <TabControl Grid.Row="1" Margin="0,10,0,0">
+                                <TabItem Header="持有中">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Background="{DynamicResource CardHover}" Height="34">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="0"
+                                                Margin="6,0"
+                                                Text="买入日期"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="1"
+                                                Margin="6,0"
+                                                Text="投入金额"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="2"
+                                                Margin="6,0"
+                                                Text="买入份额"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="3"
+                                                Margin="6,0"
+                                                Text="买入净值"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="4"
+                                                Margin="6,0"
+                                                Text="估值日期"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="5"
+                                                Margin="6,0"
+                                                Text="持有涨幅"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="6"
+                                                Margin="6,0"
+                                                Text="持有盈亏"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="7"
+                                                Margin="6,0"
+                                                Text="操作"
+                                                VerticalAlignment="Center" />
+                                        </Grid>
+                                        <ScrollViewer
+                                            Grid.Row="1"
+                                            HorizontalScrollBarVisibility="Disabled"
+                                            VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding SelectedTrades}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid MinHeight="42">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock
+                                                                Grid.Column="0"
+                                                                Margin="6,0"
+                                                                Text="{Binding TradeDate, StringFormat=yyyy-MM-dd}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="1"
+                                                                Margin="6,0"
+                                                                Text="{Binding Amount, StringFormat=N2}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="2"
+                                                                Margin="6,0"
+                                                                Text="{Binding SharesText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="3"
+                                                                Margin="6,0"
+                                                                Text="{Binding UnitPrice, StringFormat=N4}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="4"
+                                                                Margin="6,0"
+                                                                Text="{Binding ValuationText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="5"
+                                                                Margin="6,0"
+                                                                Text="{Binding ReturnText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="6"
+                                                                Margin="6,0"
+                                                                Text="{Binding ProfitText}"
+                                                                VerticalAlignment="Center" />
+                                                            <StackPanel
+                                                                Grid.Column="7"
+                                                                Margin="4,4,8,4"
+                                                                Orientation="Horizontal"
+                                                                VerticalAlignment="Center">
+                                                                <Button
+                                                                    Background="#16A34A"
+                                                                    BorderThickness="0"
+                                                                    Command="{Binding DataContext.SellTradeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="卖 出"
+                                                                    FontSize="12"
+                                                                    FontWeight="Bold"
+                                                                    Foreground="White"
+                                                                    Height="30"
+                                                                    Margin="0,0,6,0"
+                                                                    MinWidth="58"
+                                                                    Padding="6,2" />
+                                                                <Button
+                                                                    Background="#C62828"
+                                                                    BorderBrush="#8E0000"
+                                                                    BorderThickness="1"
+                                                                    Command="{Binding DataContext.DeleteTradeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="删 除"
+                                                                    FontSize="12"
+                                                                    FontWeight="Bold"
+                                                                    Foreground="White"
+                                                                    Height="30"
+                                                                    MinWidth="58"
+                                                                    Padding="6,2" />
+                                                            </StackPanel>
+                                                            <Border
+                                                                BorderBrush="{DynamicResource BorderBrush}"
+                                                                BorderThickness="0,0,0,1"
+                                                                Grid.ColumnSpan="8"
+                                                                VerticalAlignment="Bottom" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </TabItem>
+                                <TabItem Header="已卖出">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Background="{DynamicResource CardHover}" Height="34">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="0"
+                                                Margin="6,0"
+                                                Text="买入日期"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="1"
+                                                Margin="6,0"
+                                                Text="投入金额"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="2"
+                                                Margin="6,0"
+                                                Text="卖出份额"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="3"
+                                                Margin="6,0"
+                                                Text="卖出日期"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="4"
+                                                Margin="6,0"
+                                                Text="卖出金额"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="5"
+                                                Margin="6,0"
+                                                Text="单笔收益"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Grid.Column="6"
+                                                Margin="6,0"
+                                                Text="操作"
+                                                VerticalAlignment="Center" />
+                                        </Grid>
+                                        <ScrollViewer
+                                            Grid.Row="1"
+                                            HorizontalScrollBarVisibility="Disabled"
+                                            VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding ArchivedTrades}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid MinHeight="42">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock
+                                                                Grid.Column="0"
+                                                                Margin="6,0"
+                                                                Text="{Binding TradeDate, StringFormat=yyyy-MM-dd}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="1"
+                                                                Margin="6,0"
+                                                                Text="{Binding Amount, StringFormat=N2}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="2"
+                                                                Margin="6,0"
+                                                                Text="{Binding SharesText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="3"
+                                                                Margin="6,0"
+                                                                Text="{Binding SellDateText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                Grid.Column="4"
+                                                                Margin="6,0"
+                                                                Text="{Binding SellAmountText}"
+                                                                VerticalAlignment="Center" />
+                                                            <TextBlock
+                                                                FontWeight="SemiBold"
+                                                                Foreground="{Binding SoldProfitBrush}"
+                                                                Grid.Column="5"
+                                                                Margin="6,0"
+                                                                Text="{Binding SoldProfitText}"
+                                                                VerticalAlignment="Center" />
+                                                            <Button
+                                                                Background="#C62828"
+                                                                BorderBrush="#8E0000"
+                                                                BorderThickness="1"
+                                                                Command="{Binding DataContext.DeleteTradeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"
+                                                                Content="删 除"
+                                                                FontSize="12"
+                                                                FontWeight="Bold"
+                                                                Foreground="White"
+                                                                Grid.Column="6"
+                                                                Height="30"
+                                                                Margin="4,4,8,4"
+                                                                MinWidth="58"
+                                                                Padding="6,2" />
+                                                            <Border
+                                                                BorderBrush="{DynamicResource BorderBrush}"
+                                                                BorderThickness="0,0,0,1"
+                                                                Grid.ColumnSpan="7"
+                                                                VerticalAlignment="Bottom" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </TabItem>
+                            </TabControl>
                         </Grid>
                     </Border>
                 </Grid>
             </Grid>
-            <TextBlock
-                Foreground="{DynamicResource SecondaryText}"
+            <DockPanel
                 Grid.Row="3"
-                Margin="2,12,0,0"
-                Text="{Binding StatusMessage}" />
+                LastChildFill="True"
+                Margin="2,12,0,0">
+                <!--  右侧：当前版本与更新/开源入口；左侧保留运行状态文字。  -->
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Margin="16,0,0,0"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Foreground="{DynamicResource SecondaryText}"
+                        Margin="0,0,10,0"
+                        Text="{Binding CurrentVersionText, StringFormat=当前版本 {0}}"
+                        VerticalAlignment="Center" />
+                    <Button
+                        Command="{Binding CheckUpdateCommand}"
+                        Content="检查更新"
+                        FontSize="12"
+                        Margin="0,0,6,0"
+                        Padding="10,4" />
+                    <Button
+                        Command="{Binding OpenGitHubCommand}"
+                        Content="GitHub"
+                        FontSize="12"
+                        Margin="0,0,0,0"
+                        Padding="10,4" />
+                </StackPanel>
+                <TextBlock
+                    Foreground="{DynamicResource SecondaryText}"
+                    Text="{Binding StatusMessage}"
+                    TextTrimming="CharacterEllipsis"
+                    VerticalAlignment="Center" />
+            </DockPanel>
         </Grid>
     </materialDesign:DialogHost>
 </Window>
