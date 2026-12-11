@@ -73,6 +73,12 @@
                         Margin="0,14,0,24"
                         Text="{Binding Message}"
                         TextWrapping="Wrap" />
+                    <!--  勾选后记住本次选择，下次关闭窗口不再弹窗。  -->
+                    <CheckBox
+                        Content="不再提示"
+                        Foreground="{DynamicResource SecondaryText}"
+                        IsChecked="{Binding DontAskAgain, Mode=TwoWay}"
+                        Margin="0,0,0,12" />
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                         <Button
                             Background="Transparent"
@@ -286,6 +292,51 @@
                             Content="确定"
                             Foreground="White" />
                     </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type services:UpdateProgressDialogModel}">
+            <Border
+                Background="{DynamicResource SurfaceBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24"
+                Width="380">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource AccentBrush}"
+                        Text="{Binding Title}" />
+                    <TextBlock
+                        Foreground="{DynamicResource PrimaryText}"
+                        Margin="0,10,0,14"
+                        Text="{Binding Message}"
+                        TextWrapping="Wrap" />
+                    <!--  Value 用 OneWay，避免下载进度回写模型；总大小未知时显示不确定进度条。  -->
+                    <ProgressBar
+                        Height="10"
+                        IsIndeterminate="{Binding IsIndeterminate}"
+                        Maximum="100"
+                        Minimum="0"
+                        Value="{Binding Percent, Mode=OneWay}" />
+                    <!--  左侧显示百分比/已下载明细，右侧「取消」按钮由视图模型的取消命令终止下载。  -->
+                    <DockPanel LastChildFill="False" Margin="0,10,0,0">
+                        <Button
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            Command="{Binding CancelCommand}"
+                            Content="取消"
+                            DockPanel.Dock="Right"
+                            Foreground="{DynamicResource PrimaryText}"
+                            Margin="12,0,0,0" />
+                        <TextBlock
+                            Foreground="{DynamicResource SecondaryText}"
+                            Text="{Binding Detail}"
+                            VerticalAlignment="Center" />
+                    </DockPanel>
                 </StackPanel>
             </Border>
         </DataTemplate>

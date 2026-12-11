@@ -77,8 +77,24 @@ public partial class App : Application
         _notifyIcon.DoubleClick += (_, _) => ShowMainWindow();
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("显示主界面", null, (_, _) => ShowMainWindow());
+        menu.Items.Add("恢复关闭提示", null, (_, _) => RestoreClosePrompt());
         menu.Items.Add("退出", null, (_, _) => ExitApplication());
         _notifyIcon.ContextMenuStrip = menu;
+    }
+
+    /// <summary>清除记住的关闭方式，让下次关闭窗口时重新弹出三选项对话框。</summary>
+    private static async void RestoreClosePrompt()
+    {
+        try
+        {
+            var preferences = UserPreferencesStore.Load();
+            preferences.CloseAction = null;
+            await UserPreferencesStore.SaveAsync(preferences);
+        }
+        catch
+        {
+            // 托盘入口失败时静默忽略，不影响其它操作。
+        }
     }
 
     /// <summary>隐藏并释放托盘图标。</summary>

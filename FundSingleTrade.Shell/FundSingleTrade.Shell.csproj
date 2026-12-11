@@ -9,8 +9,8 @@
         <UseWindowsForms>true</UseWindowsForms>
         <ApplicationIcon>trade.ico</ApplicationIcon>
         <Company>优小鲸</Company>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-        <FileVersion>1.0.0.0</FileVersion>
+        <AssemblyVersion>1.1.0.0</AssemblyVersion>
+        <FileVersion>1.1.0.0</FileVersion>
         <Product>基金单笔交易工具</Product>
         <AssemblyName>基金管理</AssemblyName>
     </PropertyGroup>

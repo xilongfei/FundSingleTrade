@@ -14,6 +14,10 @@ namespace FundSingleTrade.Shell;
 /// <summary>主窗口负责绑定视图模型及呈现 ScottPlot 净值图表。</summary>
 public partial class MainWindow : Window
 {
+    /// <summary>记住的关闭方式取值：退出程序 / 最小化到系统托盘。</summary>
+    private const string CloseActionExit = "exit";
+    private const string CloseActionTray = "tray";
+
     private readonly MainViewModel _viewModel;
     private FundQuote[] _visibleQuotes = [];
     private double[] _chartValues = [];
@@ -65,24 +69,56 @@ public partial class MainWindow : Window
         }
 
         e.Cancel = true;
-        _ = ShowCloseOptionsAsync();
+        // 已记住关闭方式时直接执行，不再弹窗；null 时保持每次询问。
+        switch (UserPreferencesStore.Load().CloseAction)
+        {
+            case CloseActionExit:
+                // 交给下一轮消息循环真正退出，避免在 Closing 中重入关闭流程。
+                _ = Dispatcher.InvokeAsync(app.ExitApplication);
+                break;
+            case CloseActionTray:
+                Hide();
+                break;
+            default:
+                _ = ShowCloseOptionsAsync();
+                break;
+        }
     }
 
     /// <summary>弹出退出/托盘/取消三选项，按选择执行相应动作。</summary>
     private async Task ShowCloseOptionsAsync()
     {
         var app = (App)Application.Current;
-        var result = await DialogHost.Show(
-            new ExitDialogModel("退出基金管家", "请选择退出方式：退出程序或最小化到系统托盘。"),
-            "RootDialog");
+        var model = new ExitDialogModel("退出基金管家", "请选择退出方式：退出程序或最小化到系统托盘。");
+        var result = await DialogHost.Show(model, "RootDialog");
         switch (result as string)
         {
-            case "exit":
+            case CloseActionExit:
+                if (model.DontAskAgain)
+                    await SaveCloseActionAsync(CloseActionExit);
                 app.ExitApplication();
                 break;
-            case "tray":
+            case CloseActionTray:
+                if (model.DontAskAgain)
+                    await SaveCloseActionAsync(CloseActionTray);
                 Hide();
                 break;
+            // 取消或其它结果：不保存、不关闭。
+        }
+    }
+
+    /// <summary>把用户选择的关闭方式写入本地偏好，保存失败不影响本次关闭动作。</summary>
+    private static async Task SaveCloseActionAsync(string action)
+    {
+        try
+        {
+            var preferences = UserPreferencesStore.Load();
+            preferences.CloseAction = action;
+            await UserPreferencesStore.SaveAsync(preferences);
+        }
+        catch
+        {
+            // 设置文件写入失败时静默忽略，避免阻塞退出或托盘操作。
         }
     }
 

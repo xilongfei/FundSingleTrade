@@ -11,6 +11,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FundSingleTrade.Shell.Data;
 using FundSingleTrade.Shell.Services;
+using MaterialDesignThemes.Wpf;
 using Microsoft.EntityFrameworkCore;
 
 namespace FundSingleTrade.Shell.ViewModels;
@@ -443,17 +444,66 @@ public partial class MainViewModel : ObservableObject
     {
         try
         {
-            StatusMessage = "正在下载新版本…";
             var currentExeName = Path.GetFileNameWithoutExtension(Environment.ProcessPath ?? "基金管理");
             var downloadPath = Path.Combine(UpdateService.UpdateDirectory, $"{currentExeName}.new.exe");
-            using var downloadTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
-            await _updateService.DownloadFileAsync(latest.ExeDownloadUrl!, downloadPath, downloadTimeout.Token);
+            if (!await DownloadUpdateWithProgressAsync(latest.ExeDownloadUrl!, downloadPath, latest.Size))
+                return;
             StatusMessage = "下载完成，正在重启并安装更新…";
             _updateService.ApplyUpdateAndRestart(downloadPath);
         }
         catch (Exception ex)
         {
             StatusMessage = $"下载更新失败：{ex.Message}";
+        }
+    }
+
+    /// <summary>下载更新并弹出进度弹窗；下载失败或用户取消返回 false，不继续替换重启。</summary>
+    private async Task<bool> DownloadUpdateWithProgressAsync(string url, string destPath, long? expectedTotal)
+    {
+        var model = new UpdateProgressDialogModel();
+        // 5 分钟总超时同时兼作取消源：弹窗按钮和超时都会取消这次下载。
+        using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+        model.CancelRequested = () => cts.Cancel();   // 在弹窗显示前注入，保证按钮可立即取消
+        _ = DialogHost.Show(model, "RootDialog");   // 不 await，下载期间持续显示
+        try
+        {
+            // Progress<T> 在 UI 线程创建，回调会自动回到 UI 线程，保证进度条刷新。
+            var progress = new Progress<DownloadProgress>(p =>
+            {
+                model.IsIndeterminate = !p.TotalKnown;
+                if (p.TotalKnown)
+                {
+                    model.Percent = p.Percent;
+                    model.Detail = $"{p.Percent:0.0}%　{p.Bytes / 1048576.0:0.0} MB / {p.Total / 1048576.0:0.0} MB";
+                    StatusMessage = $"正在下载更新… {p.Percent:0}%";
+                }
+                else
+                {
+                    model.Detail = $"已下载 {p.Bytes / 1048576.0:0.0} MB";
+                    StatusMessage = $"正在下载更新… 已下载 {p.Bytes / 1048576.0:0.0} MB";
+                }
+            });
+            // 下载放到线程池执行，避免续体和读写占用 UI 线程导致进度条卡顿。
+            await Task.Run(() => _updateService.DownloadFileAsync(url, destPath, expectedTotal, progress, cts.Token), cts.Token);
+            return true;
+        }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            StatusMessage = "已取消下载。";
+            return false;
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"下载更新失败：{ex.Message}";
+            return false;
+        }
+        finally
+        {
+            await Application.Current.Dispatcher.InvokeAsync(() =>
+            {
+                if (DialogHost.IsDialogOpen("RootDialog"))
+                    DialogHost.Close("RootDialog", null);
+            });
         }
     }
 

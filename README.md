@@ -27,8 +27,8 @@
 - **份额列**：持有中显示买入份额，已卖出显示卖出份额。
 - **汇总统计**：左侧面板显示**全部基金合计**（总持有金额、总持有盈亏、已卖出收益）；右侧显示**当前基金合计**（同三项）。
 - **主题与配色**：跟随系统 / 浅色 / 深色三种主题，配合 7 种强调色，切换即时生效并持久化保存。
-- **退出与系统托盘**：关闭窗口时提供三选（退出程序 / 最小化到系统托盘 / 取消）；托盘右键菜单支持「显示主界面 / 退出」，双击图标可恢复窗口。
-- **自动更新**：底部「检查更新」比对 GitHub Releases 的最新版本，下载新 EXE 后自动替换并重启；启动时还会静默检查一次。「GitHub」按钮直接打开开源主页。
+- **退出与系统托盘**：关闭窗口时提供三选（退出程序 / 最小化到系统托盘 / 取消）；关闭弹窗支持勾选「不再提示」记住关闭方式（退出 / 最小化到托盘），下次关闭直接执行，托盘菜单可「恢复关闭提示」。托盘右键菜单支持「显示主界面 / 退出」，双击图标可恢复窗口。
+- **自动更新**：底部「检查更新」比对 GitHub Releases 的最新版本，下载新 EXE 后自动替换并重启；下载时显示进度条与百分比、可中途取消；国内网络优先走 gh-proxy 加速、失败自动回退 GitHub 直连；启动时还会静默检查一次。「GitHub」按钮直接打开开源主页。
 - **数据自动升级**：旧版本数据库在启动时幂等补齐新增列，不丢失已有数据。
 - **异常兜底**：界面线程异常会弹窗提示，不再直接闪退。
 
@@ -110,10 +110,12 @@ dotnet run --project FundSingleTrade.Shell/FundSingleTrade.Shell.csproj
 使用 `SingleFile-win-x64` 发布配置，将 .NET 运行时、项目引用和 SQLite 原生依赖一并打包，无需单独分发 DLL：
 
 ```bash
-dotnet publish FundSingleTrade.Shell/FundSingleTrade.Shell.csproj -p:PublishProfile=SingleFile-win-x64
+dotnet publish FundSingleTrade.Shell/FundSingleTrade.Shell.csproj -c Release -p:PublishProfile=SingleFile-win-x64
 ```
 
 发布产物位于 `FundSingleTrade.Shell/bin/Release/net8.0-windows/win-x64/publish/基金管理.exe`。此发布包面向 Windows x64，目标电脑无需预装 .NET 运行时；SQLite 原生组件会在程序运行时自动解压到系统临时目录。
+
+> **注意**：若用 Rider 的发布按钮，务必把 Build configuration 切到 **Release**（Rider 默认会用 Debug，导致产物落到 `bin/Debug`）。想省事直接用上面的命令行（已带 `-c Release`）。
 
 普通 `dotnet build` 仍用于本机开发调试，输出目录会包含常规依赖文件，不作为单文件发布包。
 
@@ -121,18 +123,19 @@ dotnet publish FundSingleTrade.Shell/FundSingleTrade.Shell.csproj -p:PublishProf
 
 ## 自动更新
 
-程序通过 GitHub Releases 获取新版本：
+程序通过本仓库的 GitHub Releases 获取新版本，机制如下：
 
-- 底部「检查更新」读取本仓库 Releases 的最新版本，与当前程序版本比对。
+- 底部「检查更新」读取本仓库 Releases 的最新版本，与当前程序集版本比对。
 - 若存在更高版本且附带 `.exe` 附件，则下载并替换当前程序，随后自动重启。
-- 启动时会静默检查一次，发现更新后询问用户。
+- 下载过程显示进度条与百分比（总大小未知时显示已下载体积），可随时取消；取消后本次更新终止，残留的临时文件会在下次启动时自动清理。
+- 检查与下载优先走 `gh-proxy.com` 加速（面向国内网络），请求失败自动回退为 GitHub 直连；代理返回 HTML 错误页时会被识别并拦截，不会把错误页当作版本数据或安装包。
+- 启动时静默检查一次，发现更新后再询问用户。
 
 **发版前提**：
 
 1. 每次发版递增 `FundSingleTrade.Shell.csproj` 中的 `AssemblyVersion` / `FileVersion`。
 2. GitHub Release 的 tag 使用对应版本号（如 `v1.0.1`），且必须大于本机版本。
-3. Release 必须上传 `.exe` 附件（建议使用
-   `dotnet publish -p:PublishSingleFile=true --self-contained -r win-x64` 生成的单文件 EXE）。
+3. Release 必须上传 `.exe` 附件（建议直接用上文「发布为单个 EXE」中的 `-c Release` 命令生成单文件 EXE）。
 4. 程序需放在可写目录（避免 `C:\Program Files` 等需要管理员权限的位置），否则替换会失败。
 
 ---
@@ -179,7 +182,7 @@ dotnet publish FundSingleTrade.Shell/FundSingleTrade.Shell.csproj -p:PublishProf
 
 ### 7. 关闭与托盘
 
-点击窗口关闭按钮会弹出三选：**退出程序 / 最小化到系统托盘 / 取消**。托盘图标右键提供「显示主界面 / 退出」，双击图标恢复主界面。
+点击窗口关闭按钮会弹出三选：**退出程序 / 最小化到系统托盘 / 取消**。勾选弹窗中的「不再提示」会记住本次选择（退出或最小化到托盘），下次关闭直接执行、不再询问；之后可在托盘右键菜单点击「恢复关闭提示」清除记忆，恢复每次询问。托盘图标右键提供「显示主界面 / 退出」，双击图标恢复主界面。
 
 ### 8. 切换主题
 
@@ -187,7 +190,7 @@ dotnet publish FundSingleTrade.Shell/FundSingleTrade.Shell.csproj -p:PublishProf
 
 ### 9. 检查更新与 GitHub
 
-底部显示当前版本，并提供「检查更新」与「GitHub」按钮。前者用于手动检查并安装新版本，后者打开项目开源主页。
+底部显示当前版本，并提供「检查更新」与「GitHub」按钮。前者用于手动检查并安装新版本（下载时显示进度，可取消），后者打开项目开源主页。
 
 ---
 

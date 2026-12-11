@@ -11,6 +11,9 @@ public sealed class UserPreferences
 
     /// <summary>主题强调色的十六进制颜色代码。</summary>
     public string AccentColor { get; set; } = "#2563EB";
+
+    /// <summary>记住的关闭方式：null 表示每次询问，可存 "exit" 或 "tray"。</summary>
+    public string? CloseAction { get; set; }
 }
 
 /// <summary>负责将界面偏好写入数据库同目录的 JSON 文件。</summary>

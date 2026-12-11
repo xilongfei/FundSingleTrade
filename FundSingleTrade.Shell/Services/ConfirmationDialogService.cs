@@ -9,7 +9,11 @@ public sealed record ConfirmationDialogModel(string Title, string Message);
 public sealed record InfoDialogModel(string Title, string Message);
 
 /// <summary>窗口关闭时弹出的三选项（退出程序/最小化到托盘/取消）对话框模型。</summary>
-public sealed record ExitDialogModel(string Title, string Message);
+public sealed record ExitDialogModel(string Title, string Message)
+{
+    /// <summary>是否勾选了“不再提示”，下次关闭窗口直接按本次选择执行。</summary>
+    public bool DontAskAgain { get; set; }
+}
 
 /// <summary>通过 Material Design DialogHost 显示主题化的确认弹窗。</summary>
 public sealed class ConfirmationDialogService : IConfirmationDialogService
